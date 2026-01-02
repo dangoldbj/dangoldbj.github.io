@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=61211&amp;path=livereload" data-no-instant defer></script>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Understanding Mathematical Induction | dangoldbj</title>
+<meta name="title" content="Understanding Mathematical Induction" />
+<meta name="description" content="Mathematical induction (aka Principle of Mathematical Induction) is a powerful technique in mathematics used to prove statements that are true for infinitely many natural numbers.
+Formally, the principle of mathematical induction is stated as:
+
+For \(n \in \mathbb{N}\), let \(P(n)\) be a predicate. If
+
+Base Case: \(P(0)\) is true, and
+Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n &#43; 1)\) holds.
+
+then
+
+\(P(m)\) is true for all \(m \in \mathbb{N}\)
+
+
+This is called a formal definition. Mathematicians try to make formal definition as simple as possible, but hidden behind this simplicity is a picture that
+often gets missed. For instance, in the inductive step why do we assume the very thing that we are trying to prove \(P(n)\) to be true? Isn&rsquo;t that circular?" />
+<meta name="keywords" content="" />
+
+
+<meta property="og:url" content="http://localhost:61211/understanding-mathematical-induction/">
+  <meta property="og:site_name" content="dangoldbj">
+  <meta property="og:title" content="Understanding Mathematical Induction">
+  <meta property="og:description" content="Mathematical induction (aka Principle of Mathematical Induction) is a powerful technique in mathematics used to prove statements that are true for infinitely many natural numbers. Formally, the principle of mathematical induction is stated as:
+For \(n \in \mathbb{N}\), let \(P(n)\) be a predicate. If
+Base Case: \(P(0)\) is true, and Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n &#43; 1)\) holds. then
+\(P(m)\) is true for all \(m \in \mathbb{N}\) This is called a formal definition. Mathematicians try to make formal definition as simple as possible, but hidden behind this simplicity is a picture that often gets missed. For instance, in the inductive step why do we assume the very thing that we are trying to prove \(P(n)\) to be true? Isn’t that circular?">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2017-04-01T00:00:00+00:00">
+    <meta property="article:modified_time" content="2017-04-01T00:00:00+00:00">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Understanding Mathematical Induction">
+  <meta name="twitter:description" content="Mathematical induction (aka Principle of Mathematical Induction) is a powerful technique in mathematics used to prove statements that are true for infinitely many natural numbers. Formally, the principle of mathematical induction is stated as:
+For \(n \in \mathbb{N}\), let \(P(n)\) be a predicate. If
+Base Case: \(P(0)\) is true, and Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n &#43; 1)\) holds. then
+\(P(m)\) is true for all \(m \in \mathbb{N}\) This is called a formal definition. Mathematicians try to make formal definition as simple as possible, but hidden behind this simplicity is a picture that often gets missed. For instance, in the inductive step why do we assume the very thing that we are trying to prove \(P(n)\) to be true? Isn’t that circular?">
+
+
+
+
+  <meta itemprop="name" content="Understanding Mathematical Induction">
+  <meta itemprop="description" content="Mathematical induction (aka Principle of Mathematical Induction) is a powerful technique in mathematics used to prove statements that are true for infinitely many natural numbers. Formally, the principle of mathematical induction is stated as:
+For \(n \in \mathbb{N}\), let \(P(n)\) be a predicate. If
+Base Case: \(P(0)\) is true, and Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n &#43; 1)\) holds. then
+\(P(m)\) is true for all \(m \in \mathbb{N}\) This is called a formal definition. Mathematicians try to make formal definition as simple as possible, but hidden behind this simplicity is a picture that often gets missed. For instance, in the inductive step why do we assume the very thing that we are trying to prove \(P(n)\) to be true? Isn’t that circular?">
+  <meta itemprop="datePublished" content="2017-04-01T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2017-04-01T00:00:00+00:00">
+  <meta itemprop="wordCount" content="1320">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  :root {
+    --width: 720px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #fff;
+    --heading-color: #222;
+    --text-color: #444;
+    --link-color: #3273dc;
+    --visited-color: #8b6fcb;
+    --blockquote-color: #222;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #01242e;
+      --heading-color: #eee;
+      --text-color: #ddd;
+      --link-color: #8cc2dd;
+      --visited-color: #8b6fcb;
+      --blockquote-color: #ccc;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  time {
+    font-family: monospace;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--blockquote-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    border-radius: 3px;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+
+</style>
+
+</head>
+
+<body>
+  <header><a href="/" class="title">
+  <h2>dangoldbj</h2>
+</a>
+<nav>
+<a href="/">Home</a>
+
+<a href="/posts">Blog</a>
+
+<a href="/about">About</a>
+
+</nav>
+</header>
+  <main>
+
+<content>
+  <p>Mathematical induction (aka Principle of Mathematical Induction) is a powerful technique in mathematics used to prove statements that are true for infinitely many <a href="https://en.wikipedia.org/wiki/Natural_number">natural numbers</a>.
+Formally, the principle of mathematical induction is stated as:</p>
+<div class="mdframed">
+<p>For \(n \in \mathbb{N}\), let \(P(n)\) be a predicate. If</p>
+<ul>
+<li>Base Case: \(P(0)\) is true, and</li>
+<li>Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n + 1)\) holds.</li>
+</ul>
+<p>then</p>
+<ul>
+<li>\(P(m)\) is true for all \(m \in \mathbb{N}\)</li>
+</ul>
+</div>
+<p>This is called a formal definition. Mathematicians try to make formal definition as simple as possible, but hidden behind this simplicity is a picture that
+often gets missed. For instance, in the inductive step why do we assume the very thing that we are trying to prove \(P(n)\) to be true? Isn&rsquo;t that circular?</p>
+<h2 id="closer-look-at-the-definition">Closer look at the definition</h2>
+<p>To gain a deeper understanding of mathematical induction we&rsquo;ll have to squeeze its formal definition word by word. Let&rsquo;s begin!</p>
+<blockquote>
+<p>For \(n \in \mathbb{N}\), let \(P(n)\) be a predicate. If</p>
+</blockquote>
+<p>Notice that the definition only considers \(n \in \mathbb{N}\). So, sets that don&rsquo;t have a <a href="https://en.wikipedia.org/wiki/Bijection">bijection</a> with \(\mathbb{N}\) are not considered.
+For our purposes, we will not dive into the meaning of natural numbers.</p>
+<blockquote>
+<p>Base Case: \(P(0)\) is true, and</p>
+</blockquote>
+<p>Also called the <strong>Base Case</strong>, at first look this seems self-explanatory. What is there other than the requirement that the predicate be true for \(n = 0\). But lurking behind is the question,
+&ldquo;Why does \(0\) exist?&rdquo;, &ldquo;What if there is no element \(0\)?&rdquo;, &ldquo;What gurantees the existence of \(0\)?&rdquo;
+Isn&rsquo;t making sense? Don&rsquo;t worry, we will cover it again in more detail. For now, let&rsquo;s just be aware that we have an unanswered
+question. <a href="https://www.azquotes.com/quote/556118">Keeping in mind that we have ambiguity in our model of understanding, let&rsquo;s proceed further</a>.</p>
+<blockquote>
+<p>Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n + 1)\) holds.</p>
+</blockquote>
+<p>This mathematical expression with an arrow pointing from one predicate to another is called an implication. Implication, \(A \implies B\) (read as \(A\) implies \(B\)),
+is itself a predicate which when translated to English means: If \(A\) is true then \(B\) is true. (Notice the <strong>IF</strong>)
+It evaluates to true when whenever \(A\) is true \(B\) is also true or when \(A\) is false (in this case the truthfulness of \(B\) does not matter).</p>
+<p>When talking about implications, mathematicians often use the words <em>holds</em> to mean true and <em>does not hold</em> to mean false.
+This part of the definition requires the implication \(P(n) \implies P(n+1)\) to hold assuming \(P(n)\) is true.</p>
+<p>This is the heart of the induction often called the inductive step. Notice that there is no claim of any sort stating the truthfulness of \(P(n)\) or \(P(n+1)\).
+Except requring us to assume \(P(n)\) (also called the induction hypothesis) to be true (more on that later) all it is saying is that the implication should hold.</p>
+<blockquote>
+<p>then</p>
+<p>\(P(m)\) is true for all \(m \in \mathbb{N}\)</p>
+</blockquote>
+<p>This is the final claim of the truthfulness of the predicate \(P\) for \(m \in \mathbb{N}\).
+If the above steps are true, then the predicate \(P\) is true for all \(m \in \mathbb{N}\).
+But why? Why is it enough to show that predicate \(P\) is true for all \(m \in \mathbb{N}\)?</p>
+<p>Now we have more (but different) questions to answer.</p>
+<h2 id="why-understand-mathematical-induction">Why understand mathematical induction?</h2>
+<p>Besides getting better at mathematics, it help us to better reason about algorithms that run our modern digitalized society.
+Mathematical induction can be used to ensure that:</p>
+<ul>
+<li>The system operating on a nuclear power plant does not go into the meltdown state</li>
+<li>The medical equipments such as X-Ray doesn&rsquo;t harm the patient.</li>
+<li>The auto-pilot does not crash the airplane.</li>
+</ul>
+<p>So as you can see, it&rsquo;s quite important. Especially given that much of our society now runs on digitalized systems which by definition is discrete.</p>
+<h2 id="natural-numbers">Natural Numbers</h2>
+<p>Mathematical induction can be thought of as an axiomatic property of the natural numbers.
+To apply the principle of mathematical induction on a set \(S\), there must exist a bijection \(f: \mathbb{N} \to S\). In other words, set \(S\) must have the same
+<a href="https://en.wikipedia.org/wiki/Cardinality">cardinality</a> as the natural numbers; equivalently speaking \(S\) must be a <a href="https://en.wikipedia.org/wiki/Countable_set">countable set</a>.</p>
+<p>The set of real numbers, \(\mathbb{R}\), is <a href="https://en.wikipedia.org/wiki/Uncountable_set">uncountable</a>. So, the mathematical induction can not be applied on it.
+However, the sets \(\mathbb{Z}\) and \(\mathbb{Q}\) are countable, so the mathematical induction can be applied on it.</p>
+<p>Why is mathematical induction use restricted to natural numbers only? Why not other sets that have a different cardinality than that of \(\mathbb{N}\)?
+The answer is <a href="https://en.wikipedia.org/wiki/Well-ordering_principle">Well-Ordering Principle</a>. For our purposes, we will take the Well-Ordering Principle as an <a href="https://en.wikipedia.org/wiki/Axiom">axiom</a>.</p>
+<h2 id="the-inductive-step">The Inductive Step</h2>
+<blockquote>
+<p>Inductive Step: Assuming \(P(n)\) is true show \(P(n) \implies P(n + 1)\) holds.</p>
+</blockquote>
+<p>The confusing part is assuming \(P(n)\) to be true. How can we assume the very thing we are trying to prove?
+But the more you think about the implication \(P(n) \implies P(n+1)\), the more clear it becomes.
+All that we are trying to show is that the implication holds. For the implication \(P(n) \implies P(n+1)\) to hold it must be one of the two cases:</p>
+<ul>
+<li>\(P(n)\) is false.</li>
+<li>Whenever \(P(n)\) is true, \(P(n + 1)\) is also true.</li>
+</ul>
+<p>Now, let us examine the first case: \(P(n)\) is false. In this case the implication \(P(n) \implies P(n+1)\) <strong>does</strong> evaluate to true. But, this does not make sense
+because we are <em><strong>claiming</strong></em> something that we are trying to prove.</p>
+<p>Second case: Whenever \(P(n)\) is true, \(P(n + 1)\) is also true. In this case to prove the implication we have to start with \(P(n)\) as true and then show that \(P(n + 1)\)
+is true. Notice that nothing about truthfulness of \(P(n)\) is being claimed. We just start with \(P(n)\) as true soley for the purposes of showing the implication.</p>
+<h2 id="why-does-it-work">Why does it work?</h2>
+<p>Only two questions remain now:</p>
+<ul>
+<li>what gurantees the existence of the base case?</li>
+<li>why does induction work?</li>
+</ul>
+<p>There are many ways to answer this. The most trivial way is to assume the principle of mathematical induction as an axiom. In that case both of our questions are solved.
+What remains is to prove other equivalent statements as a consequence of this axiom, one of which is the Well-Ordering Principle.</p>
+<p>In this article I am going to do the opposite. We&rsquo;ll take the Well-Ordering Principle as an axiom to prove mathematical induction.</p>
+<h3 id="well-ordering-principle">Well-Ordering Principle</h3>
+<blockquote>
+<p>Every nonempty set of nonnegative integers has a smallest element.</p>
+</blockquote>
+<p>Notice that the Well-Ordering Principle requires the set to be non-empty. This means that the Well-Ordering Principle is false for the empty set.
+Also, it requires the set to only have nonnegative integers \(n \in \mathbb{N}\).</p>
+<h3 id="existence-of-the-base-case">Existence of the base case</h3>
+<p>Consider \(c = \min\{\mathbb{S}\}\) (\(S\) is a set with bijection \(f: \mathbb{N} \to S\)).
+The existence of \(c\) is guranteed by the Well-Ordering Principle.</p>
+<h3 id="proof-of-the-mathematical-induction">Proof of the mathematical induction</h3>
+<p>That&rsquo;s right! We are going to prove the proof technique mathematical induction.</p>
+<p>We are going to prove it by showing contradiction.</p>
+<p>Let&rsquo;s redefine \(P(n)\) as  \(S_{n}=\{ s_{0}, \dots, s_{n} \}\), and let \(S = \cup_{n \in \mathbb{N}} S_{n}\). Clearly, \(S \sub \mathbb{N}\).
+Now let us rephrase the principle of mathematical induction with this new definition.</p>
+<div class="mdframed">
+<p>Let \(S\) be a subset of \(\mathbb{N}\) such that:</p>
+<ol>
+<li>
+<p>\(0 \in S\),</p>
+</li>
+<li>
+<p>\(k \in S \implies (k + 1) \in S\)</p>
+<p>then</p>
+</li>
+<li>
+<p>\(S = \mathbb{N}\)</p>
+</li>
+</ol>
+</div>
+<p>Now suppose (for contradiction) \(S\) exists with given properties in the principle of induction, but \(S \neq \mathbb{N}\).
+Then \(A = \mathbb{N} - S\) is non-empty and has a least element by Well-Ordering Principle, call it \(n\).</p>
+<p>Notice, \(n &gt; 0\) because \(0 \in S\) so \(0 \in A\) by the definition of \(A\).
+Consider \(n - 1\), it is not in \(A\) because \(n\) is the least element, so \(n -1 \in S\). But by the property B) of \(S\),
+\((n - 1) + 1 \in S\) which implies \(n \in S\). A contradiction.</p>
+<p>Therefore, \(S = \mathbb{N}\) which means that the principle of mathematical induction holds.</p>
+
+</content>
+
+
+
+<p>
+  
+</p>
+
+  </main>
+  <footer>Made with <a href="https://github.com/janraasch/hugo-bearblog/">Hugo ʕ•ᴥ•ʔ Bear</a>
+</footer>
+
+  
+</body>
+
+</html>
