@@ -1,6 +1,6 @@
 +++
 title = "Understanding Mathematical Induction"
-author = ["bijay"]
+author = ["Bijaya Dangol"]
 date = 2017-04-01
 draft = false
 math = true

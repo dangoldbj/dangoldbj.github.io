@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Categories on dangoldbj</title>
-    <link>http://localhost:61211/categories/</link>
-    <description>Recent content in Categories on dangoldbj</description>
+    <title>Categories on Bijaya Dangol</title>
+    <link>http://localhost:61662/categories/</link>
+    <description>Recent content in Categories on Bijaya Dangol</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <copyright>Copyright © dangoldbj</copyright>
-    <atom:link href="http://localhost:61211/categories/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>Copyright © Bijaya Dangol</copyright>
+    <atom:link href="http://localhost:61662/categories/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

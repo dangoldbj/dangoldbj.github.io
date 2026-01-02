@@ -1,9 +1,9 @@
 baseURL = "https://example.com"
 languageCode = "en-us"
-title = "dangoldbj"
+title = "Bijaya Dangol"
 theme = "hugo-bearblog"
-author = "dangoldbj"
-copyright = "Copyright © dangoldbj"
+author = "Bijaya Dangol"
+copyright = "Copyright © Bijaya Dangol"
 enableRobotsTXT = true
 
 # Configure permalinks for posts
@@ -20,11 +20,6 @@ weight = 1
 name = "Blog"
 url = "/posts"
 weight = 2
-
-[[menu.main]]
-name = "About"
-url = "/about"
-weight = 3
 
 [markup]
   [markup.tableOfContents]
