@@ -31,7 +31,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: latest
+          hugo-version: 0.160.0
           extended: true
 
       - name: Cache Hugo resources
@@ -40,7 +40,7 @@ jobs:
           path: |
             ~/.cache/hugo_cache
             resources
-          key: ${{ runner.os }}-hugo-${{ hashFiles('**/*.md', 'config.toml', 'layouts/**', 'themes/**') }}
+          key: ${{ runner.os }}-hugo-${{ hashFiles('**/*.md', 'hugo.toml', 'layouts/**', 'themes/**') }}
           restore-keys: |
             ${{ runner.os }}-hugo-
 

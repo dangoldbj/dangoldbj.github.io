@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Posts on Bijaya Dangol</title>
-    <link>http://localhost:1313/posts/</link>
+    <link>https://dangoldbj.github.io/posts/</link>
     <description>Recent content in Posts on Bijaya Dangol</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <copyright>Copyright © Bijaya Dangol</copyright>
     <lastBuildDate>Sat, 01 Apr 2017 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://dangoldbj.github.io/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Understanding Mathematical Induction</title>
-      <link>http://localhost:1313/understanding-mathematical-induction/</link>
+      <link>https://dangoldbj.github.io/understanding-mathematical-induction/</link>
       <pubDate>Sat, 01 Apr 2017 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/understanding-mathematical-induction/</guid>
+      <guid>https://dangoldbj.github.io/understanding-mathematical-induction/</guid>
       <description>&lt;p&gt;Mathematical induction (aka Principle of Mathematical Induction) is a powerful technique in mathematics used to prove statements that are true for infinitely many &lt;a href=&#34;https://en.wikipedia.org/wiki/Natural_number&#34;&gt;natural numbers&lt;/a&gt;.&#xA;Formally, the principle of mathematical induction is stated as:&lt;/p&gt;&#xA;&lt;div class=&#34;mdframed&#34;&gt;&#xA;&lt;p&gt;For $n \in \mathbb{N}$, let $P(n)$ be a predicate. If&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Base Case: $P(0)$ is true, and&lt;/li&gt;&#xA;&lt;li&gt;Inductive Step: Assuming $P(n)$ is true show $P(n) \implies P(n + 1)$ holds.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;then&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;$P(m)$ is true for all $m \in \mathbb{N}$&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;This is called a formal definition. Mathematicians try to make formal definition as simple as possible, but hidden behind this simplicity is a picture that&#xA;often gets missed. For instance, in the inductive step why do we assume the very thing that we are trying to prove $P(n)$ to be true? Isn&amp;rsquo;t that circular?&lt;/p&gt;</description>
     </item>
   </channel>
