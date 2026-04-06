@@ -2,7 +2,7 @@
 title = "Designing Private Agent Messaging for OpenClaw with SimpleX"
 author = ["Bijaya Dangol"]
 date = 2026-04-06
-draft = true
+draft = false
 +++
 
 Most agent chat channels assume a platform bot identity. You register a bot username, a phone number, an application account, or some other platform-managed endpoint, and the agent becomes reachable through that platform's identity model.
