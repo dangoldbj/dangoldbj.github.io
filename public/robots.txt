@@ -1,2 +1,0 @@
-User-Agent: *
-Sitemap: https://dangoldbj.github.io/sitemap.xml
